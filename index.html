@@ -2646,6 +2646,7 @@ async function sendDriveLink(taskId){
       driveLink: t.driveLink,
       taskTitle: t.title||'Your photos',
       taskId: t.id,
+      linkType: 'drive',   // full gallery: feedback first
       sentBy: 'Tasks Manager'
     });
     if(result.ok){
@@ -4032,7 +4033,8 @@ async function cjSendLink(taskId, which){
     var r = await gasCall('sendLinkEmail', {
       email: email, clientName: t.client, driveLink: link,
       taskTitle: which === 'drive' ? 'Your gallery' : 'Your edited photos',
-      taskId: t.id, sentBy: 'Client Jobs'
+      taskId: t.id, sentBy: 'Client Jobs',
+      linkType: which   // 'drive' = feedback first, 'edited' = link first
     });
     if(r && r.ok){
       cjMarkSent(t, which, 'emailed to ' + email);
